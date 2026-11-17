@@ -485,13 +485,6 @@ h2 {
   letter-spacing: -0.035em;
 }
 .layers-dialog-head p { margin: 0; color: #d6e2e5; font-size: 13px; }
-.layers-dialog-head .layers-kicker {
-  margin-bottom: 5px;
-  color: #bad0c5;
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-}
 .layers-close {
   display: grid;
   flex: 0 0 40px;
@@ -610,15 +603,6 @@ h2 {
 .layers-content .layer { min-width: 0; margin: 8px 0; align-items: flex-start; }
 .layers-content .layer strong { color: #1e3440; line-height: 1.35; }
 .layers-content .layer small { color: #536a75; font-size: 10.5px; }
-.layers-browser .layers-footnote {
-  flex: none;
-  margin: 10px 0 0;
-  padding-top: 10px;
-  border-top: 1px solid #cbd6d9;
-  color: #506773;
-  font-size: 10px;
-  line-height: 1.45;
-}
 .layers-content .layer-group[hidden],
 .layers-content .layer[hidden] { display: none !important; }
 @media (max-width: 700px) {
@@ -654,7 +638,6 @@ h2 {
   .layers-content .thematic-layer-group { grid-template-columns: minmax(0, 1fr); }
   .layers-content .thematic-layer-group h3 { grid-column: 1; }
   .layers-content .layer-group { margin: 7px 0; padding: 12px; }
-  .layers-browser .layers-footnote { margin-top: 7px; padding-top: 7px; }
   .hm-map-intro .layers-backdrop { inset: 60px 0 44px; }
 }
 .layer {
@@ -718,8 +701,7 @@ h2 {
   cursor: not-allowed;
   opacity: 0.55;
 }
-.layer-note,
-.layers-footnote {
+.layer-note {
   display: block;
   margin: 6px 0 3px;
   color: var(--muted);
@@ -771,10 +753,6 @@ h2 {
 .layer-state.planned {
   color: var(--claim-ink);
   border-color: var(--rule-mid);
-}
-.layers-footnote {
-  padding-top: 9px;
-  border-top: 1px solid var(--line);
 }
 .sample {
   display: flex;
