@@ -48,3 +48,9 @@ One line per step, newest last. Times are Eastern. Linear is out of use, so this
 - **00:30.** Screen of 633 candidates: 408 relevant by rule; hand sample of 40 gives precision 0.63 (FAIL RF-025, rule quality). 88 infrastructure-sensitive, 58 with possible personal fields.
 - **00:32.** Catalogue written: `Spreadsheets/09-catalog-us-ca.csv`, 409 rows, the first per-state file. `STAGE-D.md` and `SCREEN.csv` written.
 - **Next.** Stage E: profile and connect the priority slice (parcels, zoning, General Plan, specific plans, permits and developments, businesses, rail, truck routes, ports, airport, power, flood and hazards), build the join graph, and propose parcel associations.
+
+## Between stages D and E
+
+- **2026-11-19 09:30.** Checked the earlier claim that unaddressed parcels are "mostly industrial": wrong by count (26% industrial, 34% commercial), right by area: **60% of the city's industrial land (363 of 607 ha) is on parcels with no address.** Stage C paper corrected. LL-005 strengthened, SP-016 added, MC-003 proposed (address coverage check in every run).
+- **09:32.** Owner decisions: pages that refuse automated clients may be read in a real browser at human pace (D-095); Hamilton work paused (D-096).
+- **Next.** Finish the outstanding El Segundo scans (city website and documents, Sanitation Districts, state download pages, FEMA, gas and pipelines, the airport, the water district, the energy overlap check, the County and air district terms), then a review page for all screened layers.

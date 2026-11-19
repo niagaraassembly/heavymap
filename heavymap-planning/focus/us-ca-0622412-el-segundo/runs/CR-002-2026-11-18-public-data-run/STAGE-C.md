@@ -45,7 +45,17 @@ Tested on the county assessor's parcel layer (Public Works GIS, `GIS_Web_Service
 Findings:
 
 1. **Narrowing at the source works** for this layer, by attribute and by geometry. El Segundo is 0.22% of the county's parcels; no county-wide download is needed.
-2. **Filter by tax-rate city, not by situs city.** 370 parcels in the city have no situs address: 349 store a single space for blank (the same convention as Hamilton's quirk Q-008) and 21 are empty. These are the parcels most likely to be refinery, rail, utility and large industrial land. A filter on the address city drops exactly the land HeavyMap cares about most.
+2. **Filter by tax-rate city, not by situs city.** 370 parcels in the city have no situs address: 349 store a single space for blank (the same convention as Hamilton's quirk Q-008) and 21 are empty. *Correction (2026-11-19): an earlier version said these were "most likely" industrial without checking. Checked by the county's own land-use field:*
+
+   | Land use | Unaddressed parcels | Share of that use's parcels | Share of that use's land area |
+   |---|---|---|---|
+   | Industrial | 97 | 26% (97 of 379) | **60% (363 of 607 ha)** |
+   | Government | 41 | 80% | 57% |
+   | Miscellaneous | 50 | 96% | 89% |
+   | Commercial | 124 | 20% | 8% |
+   | Residential | 32 | 1% | under 1% |
+
+   By count the 370 are mixed (34% commercial, 26% industrial); **by area they hold most of the city's industrial land.** A filter or join on the address drops most of the land HeavyMap cares about most. (Parcel areas sum to 1,700 ha against the city's 1,411 ha of land, which suggests stacked parcels or area beyond the land; shares still hold.) Codified as lesson LL-005, pattern SP-016 and proposed method change MC-003.
 3. **The postal city spills over the city limit**, slightly: 2 parcels with an El Segundo situs address are in the City of Los Angeles (prediction PR-003 expected this).
 4. **The city's own boundary is published as a line, not a polygon** (one closed LineString of 249 points). It had to be closed into a polygon before it could filter anything.
 
