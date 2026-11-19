@@ -88,3 +88,4 @@ industrial_atlas/prepublish/config.py,(whole file),"Forbidden field names, per-o
 industrial_atlas/prepublish/cli.py,(whole file),CLI for python3 -m industrial_atlas.prepublish,NA-306,Cloud Agent,living,2026-10-19,Writes JSON report. Exit 1 on fail.
 scripts/prepublish_check.py,(whole file),CLI wrapper for python3 -m industrial_atlas.prepublish,NA-306,Cloud Agent,living,2026-10-19,No local-data in git.
 tests/test_heavymap_prepublish.py,(whole file),"Synthetic tests: leak fixture, allowlist, size budgets, reproducibility, CLI",NA-306,Cloud Agent,living,2026-10-19,No real data. Sentinel owner values only.
+Spreadsheets/09-catalog-us-ca.csv,(whole file),"Catalog 09 rows for California, first of the per-state files (D-087 proposed); tier as a column, plus publisher, covers, narrow_method, slice and full counts",BL-137,agent (CR-002),data,2026-11-19,CSV is source of truth. Rows screened by rule unless review_status says hand_checked. Not yet in the 09 workbook.
