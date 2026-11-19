@@ -1,0 +1,25 @@
+sweep_id,dataset,in_sweep_a,matched_a
+B01,LA County assessor parcels,yes,A-0039 Eaton Fire Parcels; A-0040 Palisades Fire Parcels; A-0043 Assessor Parcels Data   2006 thru 2021
+B02,Sanitation Districts parcels with 2022 roll,no,
+B03,SCAG regional truck routes,yes,A-0202 TruckRoute_line_scag; A-0210 TRN_TruckRoute_LN_SCAG
+B04,Caltrans California Rail Network,yes,A-0294 California Rail Network; A-0336 California Rail Stations; A-0514 California Rail Network
+B05,Caltrans rail lines BNSF/UPRR,yes,"A-0295 Rail Lines BNSF, UPRR; A-0519 Rail Lines BNSF, UPRR; A-0562 North American Rail Network Lines - BNSF View"
+B06,LA County General Plan 2035 freight and passenger rail,no,
+B07,"Census TIGER/Line all lines (railroads), LA County",no,
+B08,SCAG flood zones,yes,A-0206 ENV_Flood_Zones_PL_SCAG
+B09,FEMA National Flood Hazard Layer,yes,A-0193 FEMA Flood Zones
+B10,CEC electric substations,no,
+B11,CEC electric transmission lines,yes,A-0366 California Electric Transmission Lines; A-0501 California Electric Transmission Lines
+B12,"SCE distribution planning data (substations, circuits, ICA)",yes,A-0588 ICA Layer; A-0589 Substations; A-0590 ICA - Unavailable Circuit Segments
+B13,CalGEM oil and gas wells and facilities,yes,"A-0325..A-0345 WellSTAR oil and gas facilities (State Geoportal, Department of Conservation)"
+B14,Refinery boundaries,no,
+B15,CGS liquefaction zones,yes,A-0103 Liquefaction zones; A-0194 Liquefaction Zones; A-0218 CGS Liquefaction Zones
+B16,CGS fault zones (Alquist-Priolo),yes,A-0105 Fault Zones; A-0149 TTC Secured Defaulted Property Taxes; A-0219 CGS Alquist Priolo Fault Zones
+B17,CGS landslide zones,yes,A-0217 CGS Landslide Zones; A-0268 Elk River - Monitoring and Landslides; A-0305 Climate Vulnerability and Risk Assessment Landslid
+B18,South Coast AQMD annual emissions (public inquiry),no,
+B19,South Coast AQMD GIS open data,no,(false match on air district boundaries; the district's own GIS portal was not a stage B door)
+B20,"LA County airport land use (ALUC) layers, noise contours",yes,A-0055 Airport Runway Protection Zone and Inner Safety Zo; A-0056 Airport Influence Area; A-0077 Airport Noise Contours
+B21,US EPA Toxics Release Inventory,yes,A-0074 Toxics Release Inventory Sites; A-0359 Toxic Release Inventory (TRI) Facilities
+B22,US EPA Risk Management Plan facilities,no,
+B23,DTSC EnviroStor,yes,A-0282 Department of Toxic Substances Control - Envirosto
+B24,Water Boards GeoTracker,no,
