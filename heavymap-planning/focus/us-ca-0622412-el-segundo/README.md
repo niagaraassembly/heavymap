@@ -1,6 +1,6 @@
 # El Segundo, California
 
-**Place id:** `us-ca-el-segundo` (provisional until the Geographical Register has a municipality tier; register change RC-009). Parent: Los Angeles County, FIPS 06037. El Segundo's own place code is to be read from the Census gazetteer.
+**Place id:** `us-ca-0622412-el-segundo` (Census place GEOID 0622412, GNIS 02410417; live read of the 2024 Census gazetteer, 2026-11-19 04:27 UTC). Provisional in the Geographical Register until it has a municipality tier (register change RC-009). Parent: Los Angeles County, FIPS 06037. Land area 14.11 km², water area 13.72 km² (gazetteer).
 
 **Why El Segundo.** A small coastal city of about 14 square kilometres in Los Angeles County, beside Los Angeles International Airport, with a large oil refinery and a long aerospace history. It is HeavyMap's first city outside Ontario and New York, and the first test of the public data discovery method (v0.1) from the start.
 
