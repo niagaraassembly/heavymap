@@ -63,6 +63,24 @@ export function parseIndex(content = []) {
   return { intro, footer, entries, curated: /collection=extra/.test(markerText) };
 }
 
+/** Most recent posts across section and subcollection indexes, excluding collection cards. */
+export function recentEntries(indexes = [], collectionPaths = [], limit = 6) {
+  const collections = new Set(collectionPaths);
+  const posts = new Map();
+  for (const { key, entries = [] } of indexes) {
+    for (const entry of entries) {
+      if (!entry?.path || collections.has(entry.path)) continue;
+      const current = posts.get(entry.path);
+      if (!current || (entry.date || "") > (current.date || "")) {
+        posts.set(entry.path, { ...entry, key });
+      }
+    }
+  }
+  return [...posts.values()]
+    .sort((a, b) => (b.date || "").localeCompare(a.date || "") || a.title.localeCompare(b.title))
+    .slice(0, limit);
+}
+
 /** Split a post into tags, standfirst, body and colophon fields. */
 export function parsePost(content = []) {
   const nodes = [...content];

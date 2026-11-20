@@ -15,6 +15,25 @@
      "children": [
       {
        "attrs": {
+        "href": "/Looking-Before-We-Map-What-a-Discovery-Scan-Found-in-El-Segundo-11-20"
+       },
+       "children": [
+        "Looking Before We Map: What a Discovery Scan Found in El Segundo"
+       ],
+       "tag": "a"
+      },
+      " — 2026-11-19 · 6 min · working-paper, el-segundo, public-data, discovery-scan, california",
+      {
+       "tag": "br"
+      },
+      "A two-pass search for El Segundo data found more than datasets: it exposed the questions a reliable parcel map still has to answer."
+     ],
+     "tag": "li"
+    },
+    {
+     "children": [
+      {
+       "attrs": {
         "href": "/Working-papers-Hamilton-11-19"
        },
        "children": [
@@ -249,7 +268,7 @@
    "tag": "p"
   }
  ],
- "description": "",
+ "description": "Reports from each city run. Every run follows the same written method, and every run changes it a little.\nLooking Before We Map: What a Discovery Scan Found in El Segundo — 2026-11-19 · 6 min · working-paper, el-segundo, public-data, discovery-scan, californiaA two-pass search for El Segundo data found more than datasets: it exposed the questions a reliable parcel map still has to answer.\nWorking papers: Hamilton — 2026-11-18 · collection, cr-00118 posts. The documents written during the Hamilton work, published…",
  "path": "Expansion-11-19-2",
  "title": "Expansion",
  "url": "https://telegra.ph/Expansion-11-19-2",

@@ -7,7 +7,7 @@
 
 import "./journey.css";
 import "../brand/heavy-element-loader.js";
-import { getPage, parseIndex, parsePost, readingMinutes, sanitize, telegraphPath } from "./telegraph.js";
+import { getPage, parseIndex, parsePost, readingMinutes, recentEntries, sanitize, telegraphPath } from "./telegraph.js";
 
 const root = document.querySelector("[data-journey]");
 const config = JSON.parse(document.getElementById("hm-journey-config")?.textContent || "{}");
@@ -166,17 +166,30 @@ const countLabel = (entries) => {
 };
 
 async function landing() {
-  const top = Object.keys(SECTIONS).filter((k) => !SECTIONS[k].parent);
-  await say("journey", `built ${config.built || ""} · ${top.length} live sections`);
-  const results = await Promise.all(top.map(loadIndex));
+  const keys = Object.keys(SECTIONS);
+  await say("journey", `built ${config.built || ""} · ${keys.length} live collections`);
+  const results = await Promise.all(keys.map(loadIndex));
   let total = 0;
   for (const r of results) {
     total += r.entries.length;
-    const block = root.querySelector(`[data-journey-block="${r.key}"]`);
-    if (!block) continue;
-    block.querySelector("[data-block-entries]").replaceChildren(...r.entries.slice(0, 3).map((e) => entryItem(e, r.key)));
-    if (!r.entries.length) block.querySelector("[data-block-entries]").append(el("li", "jr-empty", "First posts on their way."));
-    block.querySelector("[data-block-count]").textContent = countLabel(r.entries);
+  }
+  const latest = recentEntries(results, collectionByPath.keys(), 6);
+  const list = root.querySelector("[data-featured-posts]");
+  if (list) {
+    const cards = latest.map((entry) => {
+      const item = el("li", `jr-feature jr-feature--${SECTIONS[entry.key]?.parent || entry.key}`);
+      const link = el("a", "jr-feature-title", entry.title);
+      link.href = `${pageOf(entry.key)}#${entry.path}`;
+      item.append(link);
+      if (entry.excerpt) item.append(el("p", "jr-feature-excerpt", entry.excerpt));
+      const meta = el("div", "jr-meta", `${entry.date}${entry.minutes ? ` · ${entry.minutes} min` : ""}`);
+      const tags = entry.tags.filter((tag) => tag !== "collection");
+      if (tags.length) meta.append(" · ", el("span", "jr-tags", tags.join(", ")));
+      item.append(meta);
+      return item;
+    });
+    list.replaceChildren(...cards);
+    if (!cards.length) list.append(el("li", "jr-empty", "First posts on their way."));
   }
   await done(`${total} entries`);
 }

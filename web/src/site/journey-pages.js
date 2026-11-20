@@ -9,19 +9,11 @@ export const JOURNEY_SECTIONS = [
   { key: "systems", name: "Systems", about: "The machinery behind HeavyMap: the Assembly System, MAKE, Dispatch, Join, and the frameworks they rest on." },
 ];
 
-const COMING = [
-  ["Editorials", "Longer pieces on industry, place and making."],
-  ["Building", "How the site and the map are made."],
-  ["Data releases", "Each Industrial Atlas release and what changed."],
-  ["Maps", "Versions of the map, city by city."],
-  ["Decisions", "What we settled, and why."],
-  ["Media", "Pictures, recordings and video from the work."],
-  ["Repositories and docs", "Code and documentation, read in place."],
-  ["Timeline", "Every milestone, in order."],
-];
-
 const entryHtml = (e, key) =>
-  `<li class="jr-entry"><a class="jr-entry-title" href="${e.path ? `/journey/${esc(key)}/#${esc(e.path)}` : esc(e.url)}">${esc(e.title)}</a><div class="jr-meta">${esc(e.date)}${e.minutes ? ` · ${e.minutes} min` : ""}${e.tags.length ? ` · <span class="jr-tags">${esc(e.tags.join(", "))}</span>` : ""}</div>${e.excerpt ? `<p class="jr-excerpt">${esc(e.excerpt)}</p>` : ""}</li>`;
+  `<li class="jr-entry"><a class="jr-entry-title" href="${e.path ? `/journey/${esc(key)}/#${esc(e.path)}` : esc(e.url)}">${esc(e.title)}</a><div class="jr-meta">${esc(e.date)}${e.minutes ? ` · ${e.minutes} min` : ""}${e.tags?.length ? ` · <span class="jr-tags">${esc(e.tags.filter((t) => t !== "collection").join(", "))}</span>` : ""}</div>${e.excerpt ? `<p class="jr-excerpt">${esc(e.excerpt)}</p>` : ""}</li>`;
+
+const featureHtml = (e, section = e.section || e.key) =>
+  `<li class="jr-feature jr-feature--${esc(section)}"><a class="jr-feature-title" href="${esc(e.href || (e.path ? `/journey/${esc(e.key)}/#${esc(e.path)}` : e.url))}">${esc(e.title)}</a>${e.excerpt ? `<p class="jr-feature-excerpt">${esc(e.excerpt)}</p>` : ""}<div class="jr-meta">${esc(e.date)}${e.minutes ? ` · ${e.minutes} min` : ""}${e.tags?.length ? ` · <span class="jr-tags">${esc(e.tags.filter((t) => t !== "collection").join(", "))}</span>` : ""}</div></li>`;
 
 const boot = `<div class="jr-boot" data-journey-boot aria-live="polite"><heavy-element-loader mode="drift" transparent loading></heavy-element-loader><pre class="jr-boot-lines" data-boot-lines></pre></div>`;
 
@@ -38,18 +30,32 @@ function configScript(journey, section) {
 
 export function journeyLanding(c) {
   const j = c.journey ?? { collections: {}, fallback: {} };
-  const blocks = JOURNEY_SECTIONS.map((s) => {
-    const entries = (j.fallback[s.key] ?? []).slice(0, 3);
-    const n = (j.fallback[s.key] ?? []).length;
-    return `<section class="jr-block" data-journey-block="${s.key}"><h2><a href="/journey/${s.key}/">${esc(s.name)}</a><small data-block-count>${n === 1 ? "1 post" : `${n} posts`}</small></h2><p>${esc(s.about)}</p><ul class="jr-entries" data-block-entries>${entries.map((e) => entryHtml(e, s.key)).join("") || '<li class="jr-empty">First posts on their way.</li>'}</ul></section>`;
+  const collectionPaths = new Set(Object.values(j.collections).map((x) => x.path));
+  const recent = Object.entries(j.fallback).flatMap(([key, entries]) => entries.map((e) => ({ ...e, key })))
+    .filter((e) => e.path && !collectionPaths.has(e.path))
+    .sort((a, b) => (b.date || "").localeCompare(a.date || "") || a.title.localeCompare(b.title))
+    .filter((e, i, all) => all.findIndex((x) => x.path === e.path) === i).slice(0, 6);
+  for (const item of recent) {
+    item.section = j.collections[item.key]?.parent || item.key;
+    item.href = j.collections[item.key]?.parent
+      ? `/journey/${j.collections[item.key].parent}/${item.key}/#${item.path}`
+      : `/journey/${item.key}/#${item.path}`;
+  }
+  const sectionCounts = JOURNEY_SECTIONS.map((s) => {
+    const posts = new Set(Object.entries(j.fallback)
+      .filter(([key]) => (j.collections[key]?.parent || key) === s.key)
+      .flatMap(([, entries]) => entries)
+      .filter((e) => e.path && !collectionPaths.has(e.path))
+      .map((e) => e.path)).size;
+    const subs = Object.entries(j.collections).filter(([, col]) => col.parent === s.key).length;
+    return `<a class="jr-section-link" href="/journey/${s.key}/"><span class="jr-section-name">${esc(s.name)}</span><span class="jr-section-count">${posts} ${posts === 1 ? "article" : "articles"}${subs ? ` · ${subs} ${subs === 1 ? "collection" : "collections"}` : ""}</span><span class="jr-section-about">${esc(s.about)}</span></a>`;
   }).join("");
-  const soon = COMING.map(([name, about]) => `<div class="jr-block jr-block--soon"><h2>${esc(name)}</h2><p>${esc(about)}</p></div>`).join("");
   return {
     path: "/journey/",
     title: "Journey",
     description: "Making HeavyMap, in the open: notes from building an industrial map of the world, one city at a time.",
     bodyClass: "hm-journey",
-    main: `<div class="jr" data-journey>${boot}<h1>Making HeavyMap, in the open.</h1><p class="jr-lede">Notes from building an industrial map of the world, one city at a time. What we looked for, what we found, what we got wrong, and what we changed.</p><div class="jr-blocks">${blocks}</div><div class="jr-soon" aria-label="Coming sections">${soon}</div></div>${configScript(j, "journey")}`,
+    main: `<div class="jr jr-home" data-journey>${boot}<h1>Making HeavyMap, in the open.</h1><p class="jr-lede">Notes from building an industrial map of the world, one city at a time. What we looked for, what we found, what we got wrong, and what we changed.</p><section class="jr-recent" aria-labelledby="jr-recent-title"><div class="jr-section-heading"><h2 id="jr-recent-title">Recent articles</h2><span>Latest first</span></div><ul class="jr-feature-grid" data-featured-posts>${recent.map((e) => featureHtml(e)).join("") || '<li class="jr-empty">First posts on their way.</li>'}</ul></section><nav class="jr-browse" aria-label="Browse Journey sections"><div class="jr-section-heading"><h2>Browse sections</h2></div><div class="jr-section-grid">${sectionCounts}</div></nav></div>${configScript(j, "journey")}`,
   };
 }
 
@@ -73,7 +79,7 @@ function listingPage(c, s, crumbs) {
     const sub = e.path && subs.get(e.path);
     return sub
       ? `<li class="jr-entry jr-entry--collection"><a class="jr-entry-title" href="${pathOf(j, sub.key)}">${esc(e.title)}</a><div class="jr-meta"><span class="jr-kind">Collection</span></div>${e.excerpt ? `<p class="jr-excerpt">${esc(e.excerpt)}</p>` : ""}</li>`
-      : entryHtml(e, s.key).replace(`/journey/${esc(s.key)}/#`, `${href}#`);
+      : `<li class="jr-entry"><a class="jr-entry-title" href="${href}#${esc(e.path)}">${esc(e.title)}</a><div class="jr-meta">${esc(e.date)}${e.minutes ? ` · ${e.minutes} min` : ""}${e.tags?.length ? ` · <span class="jr-tags">${esc(e.tags.filter((t) => t !== "collection").join(", "))}</span>` : ""}</div>${e.excerpt ? `<p class="jr-excerpt">${esc(e.excerpt)}</p>` : ""}</li>`;
   };
   const stream = s.display === "stream";
   return {
