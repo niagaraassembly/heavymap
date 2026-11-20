@@ -135,6 +135,25 @@ const stageKey = () =>
 
 export function home(c) {
   const news = newsNewestFirst(c);
+  const cutoff = new Date();
+  cutoff.setDate(cutoff.getDate() - 14);
+  const freshNews = news.filter((item) => {
+    const published = new Date(`${item.published_on}T00:00:00Z`);
+    return !Number.isNaN(published.valueOf()) && published >= cutoff;
+  });
+  const latestByLane = [];
+  const seenLanes = new Set();
+  for (const item of [...freshNews, ...news]) {
+    const lane = item.lane || item.event_type || "other";
+    if (!seenLanes.has(lane)) {
+      latestByLane.push(item);
+      seenLanes.add(lane);
+    }
+  }
+  const latestStories = [...latestByLane, ...news.filter((item) => !latestByLane.includes(item))].slice(0, 6);
+  const latestStoryCards = latestStories.map((item) =>
+    `<article class="hm-home-story-card"><p class="eyebrow">${esc(item.place ?? "")}${stageChip(item)}</p><h3><a href="/read/${esc(item.id)}/">${esc(item.title)}</a></h3><p>${esc(item.summary)}</p><p class="archive-date">${esc(longDate(item.published_on))}</p></article>`,
+  ).join("");
   const [lead, ...rest] = news;
   const leadEd = lead && c.editions.get(lead.editions?.[0]);
   const leadDesk = leadEd && regionOf(c, leadEd.desk);
@@ -158,7 +177,7 @@ export function home(c) {
     title: "",
     description:
       "Regional reporting on industry and investment, with the evidence in view.",
-    main: `<section class="edition-top"><div><span class="eyebrow">The regional edition</span><h1>Places change.<br><em>Keep a closer eye.</em></h1></div><p>Industry, investment and the land behind them. Regional reporting and Industrial Intelligence, with the evidence left in view.</p></section><div class="return-line" data-resume hidden></div><section class="map-strip" aria-labelledby="map-strip-title"><picture><source media="(max-width: 700px)" srcset="/map/hamilton-lower-city-tall.webp" width="900" height="1100"><img class="map-strip-image" src="/map/hamilton-lower-city-wide.webp" width="2000" height="1250" alt="" loading="lazy"></picture><div class="map-strip-copy"><p class="eyebrow">A different view of the region</p><h2 id="map-strip-title">The geography<br>behind the story.</h2></div><a class="map-peek" href="/map/"><span><strong>Hamilton, Ontario</strong><small>Public preview · Open the map</small></span><span class="map-peek-arrow" aria-hidden="true">↗</span></a></section><section class="alt-news-section"><div class="alt-section-head"><div><p class="eyebrow">On the record</p><h2>From the Desks</h2></div><a class="text-link" href="/reader/">All news in Reader ${arrow}</a></div>${fromDesks}</section><section class="alt-region-section" id="desks"><div class="alt-section-head"><div><p class="eyebrow">Choose your field of view</p><h2>Your regional Desks</h2></div><a class="text-link" href="/subscribe/">Follow one or both ${arrow}</a></div><div class="region-pair">${desks}</div></section>`,
+    main: `<section class="edition-top"><div><span class="eyebrow">The regional edition</span><h1>Places change.<br><em>Keep a closer eye.</em></h1></div><p>Industry, investment and the land behind them. Regional reporting and Industrial Intelligence, with the evidence left in view.</p></section><div class="return-line" data-resume hidden></div><section class="map-strip" aria-labelledby="map-strip-title"><picture><source media="(max-width: 700px)" srcset="/map/hamilton-lower-city-tall.webp" width="900" height="1100"><img class="map-strip-image" src="/map/hamilton-lower-city-wide.webp" width="2000" height="1250" alt="" loading="lazy"></picture><div class="map-strip-copy"><p class="eyebrow">A different view of the region</p><h2 id="map-strip-title">The geography<br>behind the story.</h2></div><a class="map-peek" href="/map/"><span><strong>Hamilton, Ontario</strong><small>Public preview · Open the map</small></span><span class="map-peek-arrow" aria-hidden="true">↗</span></a></section><section class="alt-news-section"><div class="alt-section-head"><div><p class="eyebrow">On the record</p><h2>From the Desks</h2></div><a class="text-link" href="/reader/">All news in Reader ${arrow}</a></div>${fromDesks}</section>${latestStories.length ? `<section class="hm-home-latest" aria-labelledby="home-latest-title"><div class="alt-section-head"><div><p class="eyebrow">Across the region</p><h2 id="home-latest-title">Latest stories</h2></div><a class="text-link" href="/reader/">Explore the Reader ${arrow}</a></div><div class="hm-home-story-grid">${latestStoryCards}</div></section>` : ""}<section class="alt-region-section" id="desks"><div class="alt-section-head"><div><p class="eyebrow">Choose your field of view</p><h2>Your regional Desks</h2></div><a class="text-link" href="/subscribe/">Follow one or both ${arrow}</a></div><div class="region-pair">${desks}</div></section>`,
   };
 }
 
