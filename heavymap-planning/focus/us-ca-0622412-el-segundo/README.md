@@ -12,7 +12,7 @@
 
 | Run | Started | Method | Status | Folder |
 |---|---|---|---|---|
-| CR-002 | 2026-11-18 | v0.1 | Stage A in progress | `runs/CR-002-2026-11-18-public-data-run/` |
+| CR-002 | 2026-11-18 | v0.2 | Stage E in progress | `runs/CR-002-2026-11-18-public-data-run/` |
 
 ## Run goals beyond the method
 

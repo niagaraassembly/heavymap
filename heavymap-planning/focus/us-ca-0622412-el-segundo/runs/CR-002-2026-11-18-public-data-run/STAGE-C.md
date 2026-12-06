@@ -42,10 +42,12 @@ Tested on the county assessor's parcel layer (Public Works GIS, `GIS_Web_Service
 | Tax-rate city EL SEGUNDO and inside the boundary | 5,459 of 5,459 |
 | Situs city EL SEGUNDO and inside the boundary | 5,089 of 5,091 |
 
+**Stage E boundary-vintage check (2026-11-19):** the later SCAG 2024 city boundary (updated March 2025) is a different polygon source from the line closed for the counts above. A County server-side spatial-intersects count against SCAG returned 5,467 parcel features overall, including all 5,459 rows selected by `TaxRateCity='EL SEGUNDO'`; eight additional features have another tax-rate-city assignment, centroids outside the SCAG polygon and boundaries that cross into it. All 5,459 tax-rate-city parcel first-ring centroids fall inside; 5,406/5,459 first outer rings have every non-closing vertex inside. Full containment and the difference from the earlier closed-line counts remain unresolved.
+
 Findings:
 
 1. **Narrowing at the source works** for this layer, by attribute and by geometry. El Segundo is 0.22% of the county's parcels; no county-wide download is needed.
-2. **Filter by tax-rate city, not by situs city.** 370 parcels in the city have no situs address: 349 store a single space for blank (the same convention as Hamilton's quirk Q-008) and 21 are empty. *Correction (2026-11-19): an earlier version said these were "most likely" industrial without checking. Checked by the county's own land-use field:*
+2. **Filter by tax-rate city, not by situs city.** 370 parcels in the city have a blank `SitusCity`: 349 contain whitespace and 21 are null. The parcel profile also found 349 empty strings and 21 nulls in `SitusAddress`; the fields use different blank encodings. (Same space-filled convention as Hamilton's quirk Q-008.) *Correction (2026-11-19): an earlier version said these were "most likely" industrial without checking. Checked by the county's own land-use field:*
 
    | Land use | Unaddressed parcels | Share of that use's parcels | Share of that use's land area |
    |---|---|---|---|

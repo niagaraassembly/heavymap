@@ -21,15 +21,15 @@ Relevant layers by duty: electricity 55, roads and trucks 43, parcels 36, rail 3
 | Publisher | Licence as found | Status |
 |---|---|---|
 | City of El Segundo (Hub, 55 items) | none stated on any item | unclear |
-| Los Angeles County | "for informational purposes" disclaimer; terms page renders only in a browser | unclear |
+| Los Angeles County | terms grant copy, publish, distribute, adapt and commercial/personal use subject to conditions; recommended citation, no endorsement, no warranties, indemnity for breach | open under County terms |
 | SCAG | preliminary data, consult each jurisdiction | unclear |
-| California Energy Commission | conditions of use **prohibit commercial or profit-making use** | **restricted** |
+| California Energy Commission | general conditions prohibit commercial use; California Natural Gas Service Area is separately listed by CA Open Data as CC BY with no restrictions | **conflict; owner decision** |
 | Southern California Edison | none on 39 of 47; accuracy disclaimer on 8 | unclear |
 | BTS/NTAD, US Census, US EPA | US government work, not copyrighted | open |
 | Caltrans, State Geoportal | CC BY 4.0 on some items, disclaimers on others | per item |
-| South Coast AQMD, City of Los Angeles | terms page linked, not yet read in full | to read |
+| South Coast AQMD, City of Los Angeles | site/portal terms read in Chromium; disclaimers and provider-specific conditions, no blanket dataset reuse grant | dataset-level rights unclear |
 
-Of the 408 relevant layers: 191 unclear, 91 per item, 80 open, 37 restricted, 9 to read. The restricted energy commission layers (power plants, transmission lines, substations) are not recorded as usable; that needs the owner's decision (RF-021). Federal infrastructure layers are the likely alternative.
+Of the 408 relevant layers: 86 unclear, 91 per item, 196 open, 35 restricted, 0 to read. The County's explicit commercial/personal-use grant moved 116 relevant County rows from unclear to open, subject to its terms (RF-023). Reading AQMD and LA City portal terms moved nine relevant records from to-read to unclear because their site terms do not establish dataset-level reuse rights (RF-024). CEC conditions prohibit commercial use, while CA Open Data lists the California Natural Gas Service Area as CC BY with no restrictions. Precedence is unresolved (RF-021). CEC layers remain out of commercial use pending owner decision; federal infrastructure layers are the likely alternative for electricity.
 
 ## 4. Sensitivity
 
@@ -52,4 +52,4 @@ Eight rows added to the synonym ledger (LG-119 to LG-126): AIN and APN (parallel
 
 ## 7. Exit test for stage D
 
-Every find has relevance, a licence status (or "unclear") and a sensitivity flag: yes, by rule, with a measured precision. Open: the energy commission licence (owner decision), the City and County terms (a human read), and the AQMD and City of Los Angeles terms.
+Every find has relevance, a licence status (or "unclear") and a sensitivity flag: yes, by rule, with a measured precision. Outstanding: the energy commission conflict (owner decision), City Hub terms (no licence stated), any County dataset-specific additions to its general terms, and dataset-level rights for AQMD and City of Los Angeles data.

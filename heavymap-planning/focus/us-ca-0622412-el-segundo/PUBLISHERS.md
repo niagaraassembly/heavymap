@@ -35,11 +35,11 @@ Tiers: federal, state, regional (SCAG and special districts), county, city, spec
 | Air permits and emissions | South Coast Air Quality Management District (facility lookup page); state air board | regional, state | live read (page reachable) |
 | Rail | Federal Railroad Administration and BTS (North American Rail Network lines and nodes, mileposts) | federal | live read |
 | Highways and freight routes | Caltrans (80 datasets); FHWA Freight Analysis Framework network; city truck routes (municipal code, city site refused) | state, federal, city | live read |
-| Ports | BTS principal ports; USACE port areas; Port of Los Angeles berth lines (City of Los Angeles open data, Socrata ids `fkp8-e2db`, `9r7y-tdse`) | federal, port | live read |
-| Airport | Los Angeles World Airports (not yet fingerprinted); city `LAX_Noise_Contours` layers; FAA | special-purpose, city, federal | live read (city layers) |
+| Ports | BTS principal ports; USACE port areas; Port of Los Angeles berth lines (City of Los Angeles open data, Socrata ids `fkp8-e2db`, `9r7y-tdse`; `fkp8-e2db` has 263 features, CC0, item timestamp 2014-05-27, port about 20 km away) | federal, port | live read; nearby context, not city coverage |
+| Airport | Los Angeles World Airports (airfield maps page: vehicle service road and movement area maps, held sensitive); County Airport Influence Area and Airport Noise Contours (non-operational alternatives); city `LAX_Noise_Contours` layers; FAA | special-purpose, county, city, federal | live read; LAWA maps held under H6; County layers intersect El Segundo boundary |
 | Electricity | Southern California Edison (substations, transmission circuits, integration capacity); state energy commission (transmission lines, power plants) | utility, state | live read |
-| Gas and pipelines | Federal pipeline safety regulator's national pipeline map (public viewer only, documented, not re-read); gas utility (not fingerprinted); state oil and gas well records | federal, utility, state | not read |
-| Water, sewer, storm | City `Utilities` service (to inspect in stage C, sensitivity check first); Sanitation Districts (page refused); regional water district (not checked) | city, special-purpose | partial |
+| Gas and pipelines | Federal pipeline safety regulator's national pipeline map (public viewer only, documented, not re-read); SoCalGas (CPUC lists a utility-provided SB 1221 map, but map-host robots returned 403 and the CPUC lists confidentiality/NDA filings; no map opened); state oil and gas well records; CEC California Natural Gas Service Area (reuse terms conflict; RF-021) | federal, utility, state | partial; SoCalGas coverage unverified (RF-035) |
+| Water, sewer, storm | City `Utilities` service (to inspect in stage C, sensitivity check first); Sanitation Districts (page refused); West Basin MWD GIS host (robots unavailable; RF-031) | city, special-purpose | partial |
 | Transit | City copies of Metro and Beach Cities Transit routes and stops | regional, city | live read |
 | Noise | City LAX noise contours and residential sound insulation layers | city | live read |
 | Regional land use and growth | SCAG (`LDX` land data exchange folder among 26 service folders) | regional | live read |
@@ -52,7 +52,7 @@ Tiers: federal, state, regional (SCAG and special districts), county, city, spec
 |---|---|---|---|---|
 | City of El Segundo (GIS) | ArcGIS Online organisation and Hub | REST directory `services9.arcgis.com/NtAn3q92p40X6z9O/arcgis/rest/services?f=json`; Hub DCAT feed `coes-hub-ElSegundo.hub.arcgis.com/api/feed/dcat-us/1.1.json` | 73 services, 55 Hub items | open |
 | City of El Segundo (website, documents) | CMS document library | none usable | n/a | 403 to automated clients |
-| Los Angeles County | Two ArcGIS Hub sites over one organisation; Public Works and permitting ArcGIS Server | DCAT feeds of both Hubs; REST directories of `dpw.gis.lacounty.gov` and `permitting.gis.lacounty.gov` | 1,109 and 966 (950 shared); permitting service 56 layers | open |
+| Los Angeles County | Two ArcGIS Hub sites over one organisation; Public Works, permitting, County Dynamic Hazards and Regional Planning Open Data ArcGIS services; County Terms of Use grant commercial/personal use subject to conditions | DCAT feeds of both Hubs; REST directories at `dpw.gis.lacounty.gov`, `permitting.gis.lacounty.gov`, `public.gis.lacounty.gov` and `arcgis.gis.lacounty.gov` | 1,109 and 966 Hub items (950 shared); permitting service 56 layers; exact SCAG-boundary counts logged in Stage E | open; terms read 2026-11-19 |
 | SCAG | ArcGIS Server | REST directory `maps.scag.ca.gov/scaggis/rest/services?f=json` | 26 folders, 12 root services | open |
 | California State Geoportal | ArcGIS Hub | DCAT feed `gis.data.ca.gov/api/feed/dcat-us/1.1.json` | 4,019 datasets | open |
 | California open data (CKAN) | CKAN | `data.ca.gov/api/3/action/organization_list`, `package_search` | 62 organisations | open |
@@ -66,7 +66,8 @@ Tiers: federal, state, regional (SCAG and special districts), county, city, spec
 | DTSC EnviroStor, Water Board GeoTracker | download pages | n/a | n/a | 403; EnviroStor export also on the Geoportal |
 | LA County Sanitation Districts | website | n/a | n/a | 403 |
 | South Coast AQMD | facility lookup | per-facility search, no bulk found yet | n/a | open page |
-| Los Angeles World Airports, gas utility, regional water district | not yet fingerprinted | | | |
+| Los Angeles World Airports | airfield maps page read; maps held sensitive under H6 | | | |
+| Gas utility, regional water district | CPUC lists a SoCalGas SB 1221 map, but map-host robots are unreadable and CPUC lists confidentiality/NDA filings (RF-035); West Basin GIS access gated (RF-031) | | | |
 
 ## 4. Exit test for stage B
 

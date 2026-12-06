@@ -4,6 +4,71 @@ Every step of a run that did not get what it went for is written down the moment
 
 ## El Segundo run
 
+### RF-026 · refused · El Segundo municipal code (American Legal Publishing)
+
+- **Stage:** D · **severity:** 3 · **revisit priority:** P1 · **status:** open
+- **Tried:** one page loaded through a redirect before checking `https://codelibrary.amlegal.com/robots.txt`
+- **Result:** robots policy disallows ClaudeBot/anthropic-ai; no further pages read. The handover did not retain the loaded page URL.
+- **What it affects:** municipal code and zoning text
+- **Retry rule:** Human may read the page; AI agents must not fetch it while robots disallows them.
+
+### RF-027 · refused · El Segundo project map (Infilla)
+
+- **Stage:** D · **severity:** 2 · **revisit priority:** P2 · **status:** open
+- **Tried:** checked `https://app.infilla.com/robots.txt` before page access
+- **Result:** robots policy disallows ClaudeBot/anthropic-ai; no page read
+- **What it affects:** project map and pending developments
+- **Retry rule:** Human may read the page; AI agents must not fetch it while robots disallows them.
+
+### RF-028 · not read · City utility plans
+
+- **Stage:** D · **severity:** 3 · **revisit priority:** P2 · **status:** open
+- **Tried:** read public works information
+- **Result:** utility plans are available on request only; no request submitted
+- **What it affects:** utilities and underground infrastructure
+- **Retry rule:** Do not submit a records request; owner decides whether to request these plans.
+
+### RF-029 · tool error · Robots-gated source checks
+
+- **Stage:** D · **severity:** 2 · **revisit priority:** P1 · **status:** open
+- **Tried:** attached Chrome navigation and Playwright module discovery failed; later, a working fresh Codex Playwright MCP session checked the robots files in Chromium.
+- **Result:** LACSD, GeoTracker and EnviroStor robots.txt each returned HTTP 403 in Chromium (GeoTracker showed an access challenge); directives remain unknown and no target pages were opened. Both LA County Hub hosts (`egis-lacounty.hub.arcgis.com` and `data.lacounty.gov`) publish `User-agent: *`, 60-second crawl delay and disallows limited to `/sites/`, `/admin/`, `/sessions/`, `/groups/`, `/people/` and `/workspace/`; the terms path is not disallowed. The first browser attempt was made after checking the other Hub's robots file; this host mismatch is recorded in the run log. The exact-host policy is now confirmed.
+- **What it affects:** wastewater and contaminated-sites download pages
+- **Retry rule:** For LACSD, GeoTracker and EnviroStor, do not open target pages while robots policy is inaccessible; retry only when the robots files can be read, or obtain owner/human review. County terms were read under RF-023. Do not infer access permission from search-index snippets.
+
+### RF-030 · held sensitive · Los Angeles World Airports airfield maps
+
+- **Stage:** E · **severity:** 3 · **revisit priority:** P2 · **status:** accepted
+- **Tried:** read the LAWA Airfield Maps page in Chromium after robots check (2026-11-19): https://www.lawa.org/groups-and-divisions/airport-operations/airside-operations/airfield-maps
+- **Result:** page provides current LAX vehicle service road and movement area maps. These expose operational airport layout; held under H6 and not downloaded, profiled or published.
+- **What it affects:** airport context (DA-015)
+- **Retry rule:** Do not profile or publish these operational maps; use non-sensitive airport boundary/context layers instead.
+- **Resolution:** Airport holder fingerprinted; sensitive maps held.
+
+### RF-031 · tool error · West Basin Municipal Water District access
+
+- **Stage:** E · **severity:** 2 · **revisit priority:** P2 · **status:** open
+- **Tried:** checked `https://www.westbasinca.gov/robots.txt` and `https://newgis.westbasin.org/robots.txt` in Chromium on 2026-11-19.
+- **Result:** main site robots URL returned HTTP 403; GIS host robots URL returned HTTP 404. No target map service was opened; policy remains unknown.
+- **What it affects:** regional water and recycled-water distribution context
+- **Retry rule:** Do not open the map service until an applicable robots policy or owner/human review establishes access conditions.
+
+### RF-032 · tool error · California Energy Commission natural gas service layer
+
+- **Stage:** E · **severity:** 2 · **revisit priority:** P2 · **status:** open
+- **Tried:** checked `https://services3.arcgis.com/robots.txt` in Chromium on 2026-11-19 before querying the ArcGIS layer linked from the CA Open Data record.
+- **Result:** HTTP 403; no layer query was made. City overlap and service-area attributes remain unknown.
+- **What it affects:** gas utility service-area coverage and the planned energy overlap check
+- **Retry rule:** Query only after the applicable robots policy is readable or owner/human review establishes access conditions; meanwhile retain the catalog record without inferring city coverage.
+
+### RF-033 · tool error · City of El Segundo ArcGIS service host
+
+- **Stage:** E · **severity:** 2 · **revisit priority:** P1 · **status:** open
+- **Tried:** checked `https://services9.arcgis.com/robots.txt` in Chromium on 2026-11-19 before further queries to the City's ArcGIS services.
+- **Result:** HTTP 403; no City service query was made in this continuation. Robots directives remain unknown.
+- **What it affects:** City zoning, General Plan, specific plans, permits, businesses and parcel layers
+- **Retry rule:** Obtain owner/human review or readable access policy before further City ArcGIS queries; do not work around the 403.
+
 ### RF-020 · method miss · County parcel narrowing by address city
 
 - **Stage:** C · **severity:** 4 · **revisit priority:** P0 · **status:** resolved
@@ -13,13 +78,13 @@ Every step of a run that did not get what it went for is written down the moment
 - **Retry rule:** Always narrow county parcels by tax-rate city or geometry, never by situs city. Avoided in this run (found by test).
 - **Resolution:** Tax-rate city adopted for the El Segundo slice; lesson LL-005.
 
-### RF-021 · licence restricted · California Energy Commission data (power plants, transmission lines, substations)
+### RF-021 · licence conflict · California Energy Commission datasets
 
 - **Stage:** D · **severity:** 4 · **revisit priority:** P0 · **status:** open
 - **Tried:** read conditions of use (https://www.energy.ca.gov/conditions-of-use)
-- **Result:** commercial or profit-making use prohibited; republication only as the terms allow
-- **What it affects:** electricity (37 relevant items)
-- **Retry rule:** Owner decision; check federal HIFLD layers (public domain) as the alternative in stage E; or ask the Commission for permission.
+- **Result:** general CEC conditions prohibit commercial or profit-making use. The same Commission's California Natural Gas Service Area item is listed by CA Open Data as CC BY with "no restrictions on public use"; these live records conflict, and precedence is unresolved. In addition, County and CEC catalogue entries for California Power Plants and California Electric Transmission Lines share identical ArcGIS item IDs while assigning open County terms versus restricted CEC terms.
+- **What it affects:** electricity and gas/oil (37 electricity items plus CEC gas datasets)
+- **Retry rule:** Keep affected CEC datasets out of commercial use pending an owner decision or written clarification from the Commission; check federal HIFLD alternatives for electricity.
 
 ### RF-022 · licence unclear · City of El Segundo GIS Hub (all 55 items)
 
@@ -32,8 +97,8 @@ Every step of a run that did not get what it went for is written down the moment
 ### RF-001 · refused · City of El Segundo website (elsegundo.gov)
 
 - **Stage:** B · **severity:** 3 · **revisit priority:** P1 · **status:** open
-- **Tried:** GET of the city maps page and the root (https://www.elsegundo.gov/)
-- **Result:** HTTP 403 to an automated client
+- **Tried:** GET of the city maps page and root; then opened the root in Chromium at a human pace on 2026-11-19 under D-095.
+- **Result:** HTTP 403 to both automated client and Chromium; no pages or documents could be read. Do not try alternate access routes.
 - **What it affects:** zoning text, municipal code, truck routes, documents, business registration lists
 - **Retry rule:** Never circumvent. A human may read it in a browser; ask the city for a data contact or bulk files.
 
@@ -53,28 +118,29 @@ Every step of a run that did not get what it went for is written down the moment
 - **What it affects:** air permits, emissions
 - **Retry rule:** Fingerprint the portal in stage D; check bulk export terms.
 
-### RF-023 · licence unclear · Los Angeles County open data terms
+### RF-023 · licence found · Los Angeles County open data terms
 
-- **Stage:** D · **severity:** 3 · **revisit priority:** P1 · **status:** open
-- **Tried:** GET of the terms page (https://data.lacounty.gov/pages/terms-of-use)
-- **Result:** page renders only in a browser; items carry an 'informational purposes' disclaimer, not a licence
+- **Stage:** D · **severity:** 3 · **revisit priority:** P1 · **status:** resolved
+- **Tried:** GET, then Chromium browser at a human pace on 2026-11-19. The data.lacounty.gov route first showed a sign-in/unavailable message; its robots file was then checked directly and the page retried after its 60-second delay. The footer linked the County's Terms of Use PDF. The matching eGIS terms page was also read in Chromium.
+- **Result:** County terms grant rights to copy, publish, distribute, adapt and use the data for commercial or personal purposes, subject to the terms. They disclaim warranties and County endorsement, cap County liability, and require indemnity for breach. A citation format is recommended. Terms apply to data on the County GIS portal and the County ArcGIS Online organization.
 - **What it affects:** county layers (parcels, flood, hazards)
-- **Retry rule:** A human reads the terms page in a browser and records the text verbatim.
+- **Retry rule:** Check for dataset-specific terms that add to or conflict with the County-wide terms; apply attribution and no-endorsement conditions.
+- **Resolution:** County records previously marked unclear now cite the applicable County Terms of Use; licence counts updated in SCREEN.csv and the per-state catalogue.
 
 ### RF-006 · unreachable · FEMA National Flood Hazard Layer service
 
 - **Stage:** B · **severity:** 3 · **revisit priority:** P2 · **status:** workaround official
-- **Tried:** GET ?f=json, two hosts, 2 attempts, 40 s timeout (https://hazards.fema.gov/arcgis/rest/services/public/NFHL/MapServer)
-- **Result:** connection failure (no HTTP response)
+- **Tried:** GET ?f=json, two hosts, 2 attempts, 40 s timeout (https://hazards.fema.gov/arcgis/rest/services/public/NFHL/MapServer); on 2026-11-19, checked `https://hazards.fema.gov/robots.txt` in Chromium before retrying.
+- **Result:** original requests and browser navigation to robots both failed (latest error `net::ERR_CONNECTION_RESET`); FEMA access policy remains unknown, so the service was not opened. County's official copies remain available.
 - **What it affects:** floodplain (DA-010)
-- **Retry rule:** Retry in stage C; then look for the NFHL on ArcGIS Online or the State Geoportal.
+- **Retry rule:** Retry only when the robots file is readable; otherwise use the county's official 100- and 500-year floodplain copies. Do not circumvent the connection failure.
 - **Resolution:** County republishes the 100- and 500-year floodplains (public GIS, LACounty_Dynamic/Hazards); FEMA itself still to retry.
 
 ### RF-002 · refused · City of El Segundo document library (elsegundo.org)
 
 - **Stage:** B · **severity:** 2 · **revisit priority:** P2 · **status:** open
-- **Tried:** GET of a zoning map PDF (https://elsegundo.org/home/showpublisheddocument/4888/637789661500370000)
-- **Result:** HTTP 403
+- **Tried:** GET of a zoning map PDF (https://elsegundo.org/home/showpublisheddocument/4888/637789661500370000); on 2026-11-19 checked `https://www.elsegundo.org/robots.txt` in Chromium, which redirected to the City's denied robots endpoint.
+- **Result:** HTTP 403; robots policy remains unknown and the document was not opened in this continuation.
 - **What it affects:** zoning map PDF, General Plan map PDF
 - **Retry rule:** Never circumvent. Same as the main site.
 
@@ -94,21 +160,21 @@ Every step of a run that did not get what it went for is written down the moment
 - **What it affects:** leaking tanks, cleanup sites
 - **Retry rule:** Never circumvent. Look for a Water Boards export on the State Geoportal (389 Water Boards datasets there).
 
-### RF-008 · not fingerprinted · Los Angeles World Airports; regional water district; gas utility
+### RF-008 · partially open · regional water district; gas utility
 
 - **Stage:** B · **severity:** 2 · **revisit priority:** P2 · **status:** open
-- **Tried:** not attempted in stage B
-- **Result:** coverage gap
-- **What it affects:** airport, water
-- **Retry rule:** Fingerprint in stage C.
+- **Tried:** not attempted in Stage B; LAWA map page fingerprinted in Stage E. Checked West Basin robots paths in Chromium.
+- **Result:** airport holder found, but its available maps are held as sensitive (RF-030); West Basin map access remains gated (RF-031); CEC gas service-area dataset found but its geometry query is gated (RF-032); CPUC lists a SoCalGas utility map, but the map host robots URL returned 403 and CPUC lists confidentiality/NDA filings (RF-035).
+- **What it affects:** airport, water, gas utility
+- **Retry rule:** Seek a permitted West Basin source and a readable SoCalGas access policy; do not profile LAWA airfield maps or access the SoCalGas map while policy/confidentiality is unresolved.
 
 ### RF-015 · method miss · US Census Bureau (TIGER/Line, place and tract geography)
 
 - **Stage:** C · **severity:** 2 · **revisit priority:** P2 · **status:** open
 - **Tried:** not enumerated in stage B; found by sweep B (https://catalog.data.gov/dataset/tiger-line-shapefile-current-county-los-angeles-county-ca-all-lines)
-- **Result:** door missing from sweep A
+- **Result:** door missing from sweep A. Before Census TIGER access in Stage E, `https://tigerweb.geo.census.gov/robots.txt` returned a browser “Request Rejected” page with no readable directives; no target page was opened.
 - **What it affects:** rail (TIGER lines), census, boundaries
-- **Retry rule:** Add the Census to the standing door list for every US city.
+- **Retry rule:** Add the Census to the standing door list for every US city. Open TIGER targets only after robots directives are readable or owner/human review establishes access conditions.
 
 ### RF-016 · method miss · Los Angeles County Regional Planning GIS server (public.gis.lacounty.gov)
 
@@ -134,13 +200,13 @@ Every step of a run that did not get what it went for is written down the moment
 - **What it affects:** leaking tanks, cleanup sites
 - **Retry rule:** Search the 389 Water Boards Geoportal items by content, not only title.
 
-### RF-024 · not read · South Coast AQMD and City of Los Angeles (port data) terms of use
+### RF-024 · licence unclear · South Coast AQMD and City of Los Angeles (port data) terms of use
 
 - **Stage:** D · **severity:** 2 · **revisit priority:** P2 · **status:** open
-- **Tried:** AQMD page fetched, only partly read; LA City terms not fetched (http://www.aqmd.gov/privacy/terms-of-use)
-- **Result:** licence not established
+- **Tried:** read AQMD robots.txt, then read its terms page in Chromium; read LA City robots.txt, then opened the portal's Terms of Use in Chromium on 2026-11-19.
+- **Result:** AQMD terms disclaim warranties/liability and state that documents may be copyrighted and permission may be required; they do not grant a data reuse licence. LA City's 2014 terms say datasets are informational, agency submitters remain authoritative, and additional provider terms may apply; no blanket reuse licence is granted. Dataset-level permission remains unestablished.
 - **What it affects:** air toxics, ports
-- **Retry rule:** Read both in full before any use decision.
+- **Retry rule:** Check item-level terms and licences for each AQMD and LA City dataset before use; site terms alone do not establish reuse rights.
 
 ### RF-025 · method miss · Stage D relevance rules
 
@@ -176,6 +242,23 @@ Every step of a run that did not get what it went for is written down the moment
 - **What it affects:** none for HeavyMap
 - **Retry rule:** Do not profile or publish; owner may decide otherwise.
 - **Resolution:** Held by policy.
+
+### RF-034 · tool limit · exact polygon count query URL
+
+- **Stage:** E · **severity:** 1 · **revisit priority:** P3 · **status:** resolved
+- **Tried:** GET count-only query with the SCAG city polygon on the County flood layer endpoint (2026-11-19).
+- **Result:** the 26 KB request URI exceeded the server limit and returned HTTP 414; the same read-only query endpoint accepted the polygon in a POST body and returned the exact count.
+- **What it affects:** large-geometry spatial count queries
+- **Retry rule:** Use the endpoint's supported POST query form when a read-only geometry filter makes the GET URL too long; retain the same spatial relation, geometry and count-only parameters.
+- **Resolution:** Exact-polygon count queries completed for both County flood layers.
+
+### RF-035 · access unavailable · SoCalGas SB 1221 utility map
+
+- **Stage:** E · **severity:** 2 · **revisit priority:** P2 · **status:** open
+- **Tried:** read the CPUC's SB 1221 map index after its robots URL returned 404; checked `https://www.socalgas.com/robots.txt` before opening the linked utility map.
+- **Result:** the CPUC page lists a SoCalGas utility-provided map plus confidentiality filings and an approved NDA process. SoCalGas robots returned HTTP 403; no map or target page was opened. Local coverage and data access remain unknown.
+- **What it affects:** gas utility service-area fingerprint and planned energy overlap check
+- **Retry rule:** Recheck only when SoCalGas robots directives are readable and an access basis is clear; do not work around 403, open the map, submit an access request or accept an NDA under this run.
 
 ## Carried forward from Hamilton
 
