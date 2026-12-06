@@ -623,6 +623,63 @@
    "tag": "ul"
   },
   {
+   "attrs": {
+    "id": "Between-stages-D-and-E"
+   },
+   "children": [
+    "Between stages D and E"
+   ],
+   "tag": "h3"
+  },
+  {
+   "children": [
+    {
+     "children": [
+      {
+       "children": [
+        "2026-11-19 09:30."
+       ],
+       "tag": "strong"
+      },
+      " Checked the earlier claim that unaddressed parcels are \"mostly industrial\": wrong by count (26% industrial, 34% commercial), right by area: ",
+      {
+       "children": [
+        "60% of the city's industrial land (363 of 607 ha) is on parcels with no address."
+       ],
+       "tag": "strong"
+      },
+      " Stage C paper corrected. LL-005 strengthened, SP-016 added, MC-003 proposed (address coverage check in every run)."
+     ],
+     "tag": "li"
+    },
+    {
+     "children": [
+      {
+       "children": [
+        "09:32."
+       ],
+       "tag": "strong"
+      },
+      " Owner decisions: pages that refuse automated clients may be read in a real browser at human pace (D-095); Hamilton work paused (D-096)."
+     ],
+     "tag": "li"
+    },
+    {
+     "children": [
+      {
+       "children": [
+        "Next."
+       ],
+       "tag": "strong"
+      },
+      " Finish the outstanding El Segundo scans (city website and documents, Sanitation Districts, state download pages, FEMA, gas and pipelines, the airport, the water district, the energy overlap check, the County and air district terms), then a review page for all screened layers."
+     ],
+     "tag": "li"
+    }
+   ],
+   "tag": "ul"
+  },
+  {
    "children": [
     {
      "children": [

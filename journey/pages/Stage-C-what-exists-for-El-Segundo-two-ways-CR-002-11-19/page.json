@@ -1,6 +1,7 @@
 {
  "author_name": "HeavyMap",
  "author_url": "https://heavymap.com/journey",
+ "can_edit": true,
  "content": [
   {
    "children": [
@@ -10,7 +11,7 @@
   },
   {
    "children": [
-    "Stage C of the El Segundo run: two independent sweeps for the city's public data, an estimate of how much is still hidden, record counts, and a test of whether county data can be narrowed to one city at the source. Published as written."
+    "Stage C of the El Segundo run: two independent sweeps for the city's public data, an estimate of how much is still hidden, record counts, and a test of whether county data can be narrowed to one city at the source. Published as written; corrected 19 November."
    ],
    "tag": "blockquote"
   },
@@ -371,10 +372,105 @@
        ],
        "tag": "strong"
       },
-      " 370 parcels in the city have no situs address: 349 store a single space for blank (the same convention as Hamilton's quirk Q-008) and 21 are empty. These are the parcels most likely to be refinery, rail, utility and large industrial land. A filter on the address city drops exactly the land HeavyMap cares about most."
+      " 370 parcels in the city have no situs address: 349 store a single space for blank (the same convention as Hamilton's quirk Q-008) and 21 are empty. ",
+      {
+       "children": [
+        "Correction (2026-11-19): an earlier version said these were \"most likely\" industrial without checking. Checked by the county's own land-use field:"
+       ],
+       "tag": "em"
+      }
+     ],
+     "tag": "li"
+    }
+   ],
+   "tag": "ol"
+  },
+  {
+   "children": [
+    {
+     "children": [
+      {
+       "children": [
+        "Industrial"
+       ],
+       "tag": "strong"
+      },
+      " — Unaddressed parcels: 97 · Share of that use's parcels: 26% (97 of 379) · Share of that use's land area: ",
+      {
+       "children": [
+        "60% (363 of 607 ha)"
+       ],
+       "tag": "strong"
+      }
      ],
      "tag": "li"
     },
+    {
+     "children": [
+      {
+       "children": [
+        "Government"
+       ],
+       "tag": "strong"
+      },
+      " — Unaddressed parcels: 41 · Share of that use's parcels: 80% · Share of that use's land area: 57%"
+     ],
+     "tag": "li"
+    },
+    {
+     "children": [
+      {
+       "children": [
+        "Miscellaneous"
+       ],
+       "tag": "strong"
+      },
+      " — Unaddressed parcels: 50 · Share of that use's parcels: 96% · Share of that use's land area: 89%"
+     ],
+     "tag": "li"
+    },
+    {
+     "children": [
+      {
+       "children": [
+        "Commercial"
+       ],
+       "tag": "strong"
+      },
+      " — Unaddressed parcels: 124 · Share of that use's parcels: 20% · Share of that use's land area: 8%"
+     ],
+     "tag": "li"
+    },
+    {
+     "children": [
+      {
+       "children": [
+        "Residential"
+       ],
+       "tag": "strong"
+      },
+      " — Unaddressed parcels: 32 · Share of that use's parcels: 1% · Share of that use's land area: under 1%"
+     ],
+     "tag": "li"
+    }
+   ],
+   "tag": "ul"
+  },
+  {
+   "children": [
+    "By count the 370 are mixed (34% commercial, 26% industrial); ",
+    {
+     "children": [
+      "by area they hold most of the city's industrial land."
+     ],
+     "tag": "strong"
+    },
+    " A filter or join on the address drops most of the land HeavyMap cares about most. (Parcel areas sum to 1,700 ha against the city's 1,411 ha of land, which suggests stacked parcels or area beyond the land; shares still hold.) Codified as lesson LL-005, pattern SP-016 and proposed method change MC-003."
+   ],
+   "tag": "p"
+  },
+  {
+   "children": [
     {
      "children": [
       {
@@ -665,7 +761,7 @@
    "children": [
     {
      "children": [
-      "Prepared with Claude (Anthropic) · model Claude Opus 5.5 · 2026-11-18"
+      "Prepared with Claude (Anthropic) · model Claude Opus 5.5 · 2026-11-19"
      ],
      "tag": "em"
     }
@@ -682,7 +778,7 @@
    "tag": "pre"
   }
  ],
- "description": "working-paper, el-segundo, enumeration, stage-c, run-2",
+ "description": "",
  "path": "Stage-C-what-exists-for-El-Segundo-two-ways-CR-002-11-19",
  "title": "Stage C: what exists for El Segundo, two ways (CR-002)",
  "url": "https://telegra.ph/Stage-C-what-exists-for-El-Segundo-two-ways-CR-002-11-19",
